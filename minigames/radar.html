@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Radar – APOLLO 1202</title>
+
+    <link rel="stylesheet" href="navigation.css">
+    <link rel="stylesheet" href="radar.css">
+
+</head>
+
+<body>
+
+    <header class="mission-header">
+
+        <div class="brand">APOLLO 1202</div>
+
+        <div class="timer-container">
+            <span>MISSIONSZEIT</span>
+            <div id="timer">03:00</div>
+        </div>
+
+        <button id="leaveButton">
+            Zurück zur Crew
+        </button>
+
+    </header>
+
+    <main>
+
+        <section class="mission-info">
+
+            <h1>RADAR</h1>
+
+            <p>Erfasse rote Signale, bevor sie verschwinden.</p>
+
+            <div class="counter">
+                <span>SIGNALE ERFASST</span>
+                <strong id="score">0 / 6</strong>
+            </div>
+
+        </section>
+
+        <section id="radar">
+
+            <div class="radar-grid"></div>
+
+            <div class="radar-ring ring-one"></div>
+            <div class="radar-ring ring-two"></div>
+            <div class="radar-ring ring-three"></div>
+            <div class="radar-ring ring-four"></div>
+
+            <div class="axis horizontal"></div>
+            <div class="axis vertical"></div>
+
+            <span class="direction north">N</span>
+            <span class="direction south">S</span>
+            <span class="direction east">E</span>
+            <span class="direction west">W</span>
+
+            <div id="sweep"></div>
+            <div class="radar-center"></div>
+
+            <div id="signals"></div>
+
+            <div id="warning" hidden>
+                FALSCHES SIGNAL
+            </div>
+
+            <div id="intro">
+
+                <h2>RADARSYSTEM</h2>
+
+                <p>Rote Signale erfassen.</p>
+                <p>Grüne Signale ignorieren.</p>
+
+                <button id="startButton">
+                    RADAR AKTIVIEREN
+                </button>
+
+            </div>
+
+        </section>
+
+        <section id="result" hidden>
+
+            <h2 id="resultTitle"></h2>
+            <p id="resultMessage"></p>
+
+            <button id="returnButton">
+                ZURÜCK ZUR CREW
+            </button>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="radar.js"></script>
+
+</body>
+</html>

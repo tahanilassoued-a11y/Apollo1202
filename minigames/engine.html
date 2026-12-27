@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Triebwerk – APOLLO 1202</title>
+  <link rel="stylesheet" href="energy.css">
+  <link rel="stylesheet" href="engine.css">
+</head>
+<body>
+  <main>
+    <header><button type="button" id="leaveButton">Zurück</button><span id="timer">03:00</span></header>
+    <h1>🚀 THRUST LOCK</h1>
+    <section id="gameArea">
+      <div id="intro">
+        <p>Drücke im grünen Bereich. 3 Treffer in 30 Sekunden.</p>
+        <button type="button" id="startButton" disabled>START</button>
+      </div>
+      <div id="play" hidden>
+        <p class="info"><span id="time">30 s</span><span id="score">0 / 3</span></p>
+        <p id="stage"></p>
+        <div id="gauge" aria-hidden="true"><div id="zone"></div><div id="needle"></div></div>
+        <button type="button" id="lock">LOCK THRUST</button>
+        <p id="note" role="status"></p>
+        <button type="button" id="retry" hidden>NOCHMAL</button>
+      </div>
+    </section>
+    <section id="result" hidden>
+      <h2 id="resultTitle"></h2>
+      <p id="resultMessage"></p>
+      <button type="button" id="returnButton">Zur Lobby</button>
+    </section>
+  </main>
+  <script type="module" src="engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Energie – APOLLO 1202</title>
+  <link rel="stylesheet" href="energy.css">
+</head>
+<body>
+  <main>
+    <header><button type="button" id="leaveButton">Zurück</button><span id="timer">03:00</span></header>
+    <h1>⚡ POWER PULSE</h1>
+    <section id="gameArea">
+      <div id="intro">
+        <p>Tippe 8-mal auf die leuchtende Station. Du hast 30 Sekunden.</p>
+        <button type="button" id="startButton" disabled>START</button>
+      </div>
+      <div id="play" hidden>
+        <p class="info"><span id="time">30 s</span><span id="score">0 / 8</span></p>
+        <progress id="bar" max="8" value="0"></progress>
+        <div id="stations">
+          <button type="button">A</button><button type="button">B</button><button type="button">C</button>
+        </div>
+        <p id="note" role="status"></p>
+        <button type="button" id="retry" hidden>NOCHMAL</button>
+      </div>
+    </section>
+    <section id="result" hidden>
+      <h2 id="resultTitle"></h2>
+      <p id="resultMessage"></p>
+      <button type="button" id="returnButton">Zur Lobby</button>
+    </section>
+  </main>
+  <script type="module" src="energy.js"></script>
+</body>
+</html>

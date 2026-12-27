@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mission Control – APOLLO 1202</title>
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <main class="panel" id="panel">
+    <h1>MISSION CONTROL</h1>
+
+    <section id="loginView">
+      <p class="sub">AUTORISIERTER ZUGANG</p>
+      <form id="form" novalidate>
+        <label for="code">Zugangscode</label>
+        <div class="field">
+          <input id="code" type="password" autocomplete="current-password" required>
+          <button type="button" id="toggle" aria-pressed="false">Anzeigen</button>
+        </div>
+        <button type="submit" id="submit" disabled>ZUGRIFF ANFORDERN</button>
+      </form>
+    </section>
+
+    <p id="status" role="status" aria-live="assertive"></p>
+
+    <section id="successView" hidden>
+      <p class="sub" id="count">0 Spieler</p>
+      <div class="controls">
+        <button id="make">Teams erstellen</button>
+        <button id="late">Nachzügler zuteilen</button>
+        <button id="start">START</button>
+        <button id="reset">Zurücksetzen</button>
+      </div>
+      <ul id="teams"></ul>
+    </section>
+
+    <a href="index.html">ZURÜCK</a>
+  </main>
+  <script type="module" src="js/admin.js"></script>
+  <script type="module" src="js/podium.js"></script>                      
+</body>
+</html>

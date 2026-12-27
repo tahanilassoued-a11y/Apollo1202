@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Navigation – APOLLO 1202</title>
+
+    <link rel="stylesheet" href="navigation.css">
+</head>
+
+<body>
+
+    <header class="mission-header">
+
+        <div class="brand">APOLLO 1202</div>
+
+        <div class="timer-container">
+            <span>MISSIONSZEIT</span>
+            <div id="timer">03:00</div>
+        </div>
+
+        <button id="leaveButton">
+            Zurück zur Crew
+        </button>
+
+    </header>
+
+    <main>
+
+        <section class="mission-info">
+
+            <h1>NAVIGATION</h1>
+
+            <p>Identifiziere und entferne gefährliche Objekte.</p>
+
+            <div class="counter">
+                <span>HINDERNISSE ENTFERNT</span>
+                <strong id="score">0 / 8</strong>
+            </div>
+
+        </section>
+
+        <section id="map">
+
+            <div class="map-grid"></div>
+
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit orbit-three"></div>
+
+            <div id="spacecraft">▲</div>
+
+            <div id="targets"></div>
+
+            <div id="warning" hidden>
+                FALSCHES ZIEL
+            </div>
+
+            <div id="intro">
+
+                <h2>NAVIGATIONSSYSTEM</h2>
+
+                <p>Rote Ziele entfernen.</p>
+                <p>Blaue Raumschiffe schützen.</p>
+
+                <button id="startButton">
+                    SYSTEM AKTIVIEREN
+                </button>
+
+            </div>
+
+        </section>
+
+        <section id="result" hidden>
+
+            <h2 id="resultTitle"></h2>
+
+            <p id="resultMessage"></p>
+
+            <button id="returnButton">
+                ZURÜCK ZUR CREW
+            </button>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="navigation.js"></script>
+
+</body>
+</html>

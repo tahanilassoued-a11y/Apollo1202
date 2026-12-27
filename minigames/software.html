@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software – APOLLO 1202</title>
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="software.css">
+</head>
+<body>
+  <header class="mission-header">
+    <div class="brand">APOLLO 1202</div>
+    <div class="timer-container">
+      <span>MISSIONSZEIT</span>
+      <div id="timer">03:00</div>
+    </div>
+    <button id="leaveButton">Zurück zur Crew</button>
+  </header>
+  <main>
+    <section class="mission-info">
+      <h1>SOFTWARE</h1>
+      <p>Repariere den Code und schütze die wichtigsten Prozesse.</p>
+    </section>
+    <section id="gameArea" class="terminal">
+      <div class="terminal-header">
+        <span class="system-indicator"><i></i><span id="systemState">PROGRAMMFEHLER</span></span>
+        <span id="counter">0 / 4 REPARIERT</span>
+      </div>
+      <div class="load-row">
+        <span>CPU-LAST</span>
+        <div class="load-track"><div id="loadBar"></div></div>
+        <output id="loadValue">126 %</output>
+      </div>
+      <div class="prompt-row">
+        <h2 id="prompt"></h2>
+      </div>
+      <div class="code-window" aria-label="Pseudocode der Lernsimulation">
+        <div class="code-caption">PROGRAMM · LERNSIMULATION</div>
+        <pre id="code"></pre>
+      </div>
+      <div id="choices" class="choices" role="group" aria-label="Code auswählen"></div>
+      <p id="feedback" aria-live="polite" role="status"></p>
+      <div id="intro">
+        <h2>PROGRAMMALARM 1202</h2>
+        <p>Vier Programme benötigen eine Reparatur.</p>
+        <p>Wähle die richtigen Codezeilen. Ein Fehler kostet zwei Sekunden.</p>
+        <button id="startButton" disabled>DEBUG-MODUS AKTIVIEREN</button>
+      </div>
+    </section>
+    <section id="result" hidden>
+      <h2 id="resultTitle"></h2>
+      <p id="resultMessage" role="status"></p>
+      <button id="returnButton">ZURÜCK ZUR CREW</button>
+    </section>
+  </main>
+  <script type="module" src="software.js"></script>
+</body>
+</html>

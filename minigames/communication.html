@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mission Control – APOLLO 1202</title>
+  <link rel="stylesheet" href="communication.css">
+</head>
+<body>
+  <header class="mission-header">
+    <div class="brand">APOLLO 1202</div>
+    <div class="timer-container">
+      <span>MISSIONSZEIT</span>
+      <div id="timer">03:00</div>
+    </div>
+    <button id="leaveButton" type="button">Zurück zur Crew</button>
+  </header>
+
+  <main class="mission-main">
+    <section class="mission-info">
+      <p class="eyebrow">MISSION CONTROL · SOFTWARE DIVISION</p>
+      <h1>SOFTWARE OVERLOAD</h1>
+      <p>Schütze die wichtigsten Aufgaben und entdecke, wie zuverlässige Software entsteht.</p>
+    </section>
+
+    <section id="gameArea" class="terminal" aria-label="Mission Control Spiel">
+      <div class="terminal-header">
+        <div class="system-indicator">
+          <i></i>
+          <span id="systemState">SYSTEM BEREIT</span>
+        </div>
+        <span id="counter">0 / 3 SYSTEMCHECKS</span>
+      </div>
+
+      <div class="system-overview">
+        <div class="overview-copy">
+          <span class="micro-label">COMPUTERSTATUS · SIMULATION</span>
+          <strong id="systemLoad">126%</strong>
+          <span id="loadCaption">ZU VIELE AUFGABEN</span>
+        </div>
+        <div class="load-meter" aria-label="Simulierte Systemlast">
+          <div id="loadBar"></div>
+        </div>
+        <div class="signal-lights" aria-hidden="true">
+          <span class="light light-red"></span>
+          <span class="light light-amber"></span>
+          <span class="light light-green"></span>
+        </div>
+      </div>
+
+      <section id="intro" class="intro-panel">
+        <div class="alert-mark">!</div>
+        <p class="micro-label">EINGEHENDE SYSTEMWARNUNG</p>
+        <h2>COMPUTER OVERLOAD</h2>
+        <p>Der Apollo-Computer verarbeitet zu viele Aufgaben gleichzeitig. Deine Crew braucht dich: Schütze die Prioritäten und halte das System zuverlässig.</p>
+        <div class="briefing-facts">
+          <div><span>01</span><strong>Prioritäten setzen</strong></div>
+          <div><span>02</span><strong>Fehler vermeiden</strong></div>
+          <div><span>03</span><strong>Software verstehen</strong></div>
+        </div>
+        <button id="startButton" class="action-button action-primary" type="button" disabled>MISSION STARTEN <span>→</span></button>
+      </section>
+
+      <section id="gamePanel" class="game-panel" hidden>
+        <div class="stage-heading">
+          <div>
+            <p id="stageLabel" class="micro-label">SYSTEMCHECK 01 / 03</p>
+            <h2 id="stageTitle">PROTECT THE LANDING</h2>
+          </div>
+          <div class="stage-icon" id="stageIcon" aria-hidden="true">⌁</div>
+        </div>
+
+        <div class="briefing-box">
+          <span class="briefing-tag">MISSION BRIEFING</span>
+          <p id="stageBrief"></p>
+          <p id="stageInstruction" class="instruction"></p>
+        </div>
+
+        <div id="taskGrid" class="task-grid" aria-label="Antwortmöglichkeiten"></div>
+
+        <div class="action-row">
+          <p id="selectionCount" class="selection-count">0 ausgewählt</p>
+          <button id="confirmButton" class="action-button action-primary" type="button" disabled>ENTSCHEIDUNG BESTÄTIGEN <span>→</span></button>
+        </div>
+
+        <p id="feedback" class="feedback" aria-live="polite" role="status"></p>
+      </section>
+    </section>
+
+    <section id="result" class="result-panel" hidden>
+      <div class="result-symbol">✓</div>
+      <p class="micro-label">MISSION REPORT</p>
+      <h2 id="resultTitle">MISSION ABGESCHLOSSEN</h2>
+      <p id="resultMessage" role="status"></p>
+      <button id="returnButton" class="action-button action-primary" type="button">ZURÜCK ZUR CREW <span>→</span></button>
+    </section>
+
+    <p class="simulation-note">TRAININGSSIMULATION · Die dargestellte Systemlast und die Spielsituationen sind vereinfacht und keine Rekonstruktion des tatsächlichen Apollo-Computers.</p>
+  </main>
+
+  <script type="module" src="communication.js"></script>
+</body>
+</html>

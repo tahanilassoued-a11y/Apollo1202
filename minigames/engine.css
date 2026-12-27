@@ -1,0 +1,7 @@
+/* Cockpit view with lunar surface; base styles come from energy.css */
+body { background: radial-gradient(ellipse 120% 35% at 50% 108%, #9aa3ad, #3b424e 55%, transparent 57%), radial-gradient(circle at 50% 30%, #10294a, #02060f 70%); }
+main { padding: 1rem; background: #040b18e6; border: 1px solid #39ff6a88; box-shadow: 0 0 30px #39ff6a33; }
+#gauge { position: relative; height: 4rem; border: 2px solid #9fb2c8; background: linear-gradient(90deg, #7d1f1a, #c96a14, #7d1f1a); }
+#zone { position: absolute; top: 0; bottom: 0; background: #39ff6a; box-shadow: 0 0 18px #39ff6a; }
+#needle { position: absolute; top: -.5rem; bottom: -.5rem; width: 6px; margin-left: -3px; background: #fff; box-shadow: 0 0 10px #000, 0 0 8px #fff; }
+#lock { padding: 1.4rem; font-size: 1.3rem; letter-spacing: .15em; background: #123d24; border: 2px solid #39ff6a; user-select: none; }

@@ -1,0 +1,22 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+body { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 1rem; text-align: center;
+  font-family: ui-monospace, Consolas, monospace; color: #e5f8ff; background: radial-gradient(circle at 50% 120%, #12365f, #02060f 70%); }
+main { width: min(100%, 30rem); display: grid; gap: 1rem; }
+h1 { letter-spacing: .1em; text-shadow: 0 0 14px #35e0ff; }
+.info { display: flex; justify-content: space-between; font-size: 1.5rem; }
+progress { width: 100%; height: .8rem; accent-color: #39ff6a; }
+#stations { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: 1rem 0; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+#stations button { aspect-ratio: 1; border-radius: 50%; font-size: 2rem; background: #0a1a30; border: 3px solid #35e0ff55; }
+#stations button.on { background: #35e0ff; color: #02060f; border-color: #fff; box-shadow: 0 0 35px 8px #35e0ff; }
+#stations button.wrong { border-color: #ff3b30; }
+#start { padding: 1rem; letter-spacing: .2em; background: #0d4a62; border: 1px solid #35e0ff; }
+#result { min-height: 2rem; font-size: 1.5rem; }
+#result.win { color: #39ff6a; text-shadow: 0 0 16px #39ff6a; }
+header { display: flex; justify-content: space-between; align-items: center; font-size: 1.4rem; }
+header button, #retry, #returnButton { padding: .6rem 1rem; background: #0a1a30; border: 1px solid #35e0ff; }
+#timer.danger { color: #ff5151; }
+section, #intro, #play { display: grid; gap: 1rem; }
+#startButton { padding: 1rem; letter-spacing: .2em; background: #0d4a62; border: 1px solid #35e0ff; }
+button:disabled { opacity: .5; }

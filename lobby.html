@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team-Lobby – APOLLO 1202</title>
+  <link rel="stylesheet" href="css/lobby.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor"/><path d="M5 45q27-13 54 0M26 41l6-30 6 30-6-4zM18 18v8m-4-4h8m21 2v8m-4-4h8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>APOLLO 1202</span>
+      </a>
+      <span class="connection" id="connection"><i></i><span id="connectionText">VERBINDE …</span></span>
+    </header>
+    <section class="clock" id="clock" aria-label="Missionszeit">
+      <div class="clock-label">MISSIONSZEIT</div>
+      <div id="missionTimer">03:00</div>
+      <div id="clockStatus">Warte auf Missionsstart …</div>
+    </section>
+    <section id="waiting" class="waiting glass">
+      <div class="spinner" aria-hidden="true"></div>
+      <h1>Warte auf Teamzuteilung …</h1>
+      <p>Mission Control stellt dein Team zusammen.</p>
+    </section>
+    <section id="lobby" class="layout" hidden>
+      <section class="team glass">
+        <header class="team-head">
+          <form id="nameForm">
+            <label class="sr-only" for="teamName">Teamname</label>
+            <input id="teamName" maxlength="24" autocomplete="off" aria-label="Teamname" placeholder="Teamname">
+            <button type="submit" id="saveName" aria-label="Teamname speichern" title="Teamname speichern">✎</button>
+          </form>
+          <span id="memberCount">0/5 Astronauten</span>
+        </header>
+        <div class="stage">
+          <div class="platform" aria-hidden="true"></div>
+          <div id="crew" class="crew"></div>
+        </div>
+      </section>
+      <section class="tasks glass">
+        <header class="tasks-head"><h1>AUFGABEN</h1><span id="progress">0/0</span></header>
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <div id="taskGrid" class="task-grid"></div>
+      </section>
+    </section>
+    <section id="activeTask" class="active-task glass" hidden>
+      <div><strong id="activeTitle"></strong><p>Aufgabe reserviert. Das Minispiel wird im nächsten Schritt verbunden.</p></div>
+      <button id="releaseTask" type="button">Freigeben</button>
+    </section>
+    <p id="feedback" role="status" aria-live="polite"></p>
+    <section id="missionEnd" class="mission-end" hidden
+         role="status" aria-live="assertive">
+
+  
+         <div class="ending-card">
+
+  
+          <div class="ending-kicker">APOLLO 1202 · FINAL TRANSMISSION</div>
+
+    
+          <div class="ending-orbit" aria-hidden="true">
+    
+            <span id="endingSymbol">★</span>
+    
+          </div>
+
+    
+          <p id="endingEyebrow" class="ending-eyebrow"></p>
+    
+          <h1 id="endingTitle"></h1>
+    
+          <p id="endingMessage" class="ending-message"></p>
+
+    
+          <div id="endingTeam" class="ending-team"></div>
+
+    
+          <div id="endingCrew" class="ending-crew"></div>
+
+    
+          <div class="ending-stats">
+    
+            <strong id="endingTasks">0 / 0</strong>
+    
+            <span>AUFGABEN ABGESCHLOSSEN</span>
+    
+          </div>
+
+    
+          <div class="ending-progress-track">
+    
+            <div id="endingProgressBar"></div>
+    
+          </div>
+
+    
+          <p class="ending-footer">
+    
+            MISSION CONTROL · TRANSMISSION TERMINATED
+    
+          </p>
+
+  
+        </div>
+
+      </section>
+
+      <noscript>Bitte aktiviere JavaScript.</noscript>
+
+    </main>
+    <script type="module" src="js/lobby.js"></script>
+    <script type="module" src="js/lobby-end.js"></script>
+
+  </body>
+</html>
