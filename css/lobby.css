@@ -373,3 +373,11 @@ body.emergency{--edge:#ffa3a3}body.emergency::before{background:linear-gradient(
 #nameForm:has(#teamName:disabled) :is(button, svg) {
   display: none;
 }
+/* Phone victory screen: background without painted text */
+@media (orientation: portrait) {
+  #endScreen:not(.lost) {
+    background-image:
+      linear-gradient(#02060f33, #02060f99),
+      url("../assets/images/lost-background-phone.jpg");
+  }
+}
