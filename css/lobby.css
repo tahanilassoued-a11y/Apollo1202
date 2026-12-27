@@ -381,3 +381,24 @@ body.emergency{--edge:#ffa3a3}body.emergency::before{background:linear-gradient(
       url("../assets/images/lost-background-phone.jpg");
   }
 }
+/* Phone held upright: its own victory picture */
+@media (orientation: portrait) {
+  #endScreen:not(.lost) {
+    background-image:
+      linear-gradient(#02060f33, #02060f99),
+      url("../assets/images/victory-background-phone.jpg");
+  }
+}
+
+/* Phone held sideways: smaller team block */
+@media (orientation: landscape) and (max-height: 500px) {
+  #endScreen .card {
+    width: 280px;
+    padding: 10px 16px;
+    translate: 0 0;
+    margin: auto 3vw auto auto;
+    font-size: .85rem;
+  }
+  #endScreen .rank { font-size: 1.4rem; margin: 4px 0; padding-bottom: 4px; }
+  #endScreen .team { font-size: 1.1rem; }
+}
