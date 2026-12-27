@@ -17,7 +17,7 @@ style.textContent = `
 #podium .place{flex:1;min-width:0;--c:#6fc3ff;animation:rise .8s ease both}
 #podium .p1{--c:#ffc53d;animation-delay:1.2s}#podium .p2{animation-delay:.6s}#podium .p3{--c:#ff8a50}
 #podium .crew{display:flex;justify-content:center;filter:drop-shadow(0 0 14px var(--c))}
-#podium .crew svg{width:20%;max-width:80px}
+#podium .crew svg{width:36%;max-width:150px;min-width:0}
 #podium .name{margin:6px;padding:8px;border:2px solid var(--c);border-radius:10px;background:#050b18ee;font-size:clamp(.8rem,2vw,1.3rem);overflow-wrap:anywhere}
 #podium .block{display:grid;place-items:center;height:110px;font-size:4rem;font-weight:800;color:var(--c);border-top:5px solid var(--c);background:linear-gradient(#1b2740,#070b14);box-shadow:0 -8px 30px -8px var(--c)}
 #podium .p1 .block{height:180px}#podium .p2 .block{height:140px}
@@ -52,7 +52,21 @@ opener.id = "openPodium";
 opener.hidden = true;
 opener.onclick = () => { closedRound = 0; render(); };
 
-const astronaut = color => `<svg viewBox="0 0 60 90" aria-hidden="true"><g fill="${/^#[0-9a-f]{6}$/i.test(color) ? color : "#f4f6fa"}" stroke="#26384c" stroke-width="2"><rect x="17" y="40" width="26" height="30" rx="9"/><rect x="18" y="66" width="10" height="20" rx="4"/><rect x="32" y="66" width="10" height="20" rx="4"/><rect x="6" y="42" width="10" height="24" rx="5"/><rect x="44" y="42" width="10" height="24" rx="5"/><circle cx="30" cy="24" r="21"/></g><ellipse cx="30" cy="25" rx="15" ry="12" fill="#07101d"/><path d="M20 21q4-7 13-6" stroke="#8fe6ff" stroke-width="3" fill="none"/></svg>`;
+const ACC = {
+  crown: '<path d="M63 31L58-6l23 18 19-28 19 28 23-18-5 37Z" fill="#ffd740" stroke="#b48121" stroke-width="2"/>',
+  bow: '<path d="M137 35l-28-18v36ZM137 35l28-18v36Z" fill="#ff5c9d"/><circle cx="137" cy="35" r="8" fill="#d81b60"/>',
+  headphones: '<path d="M28 90C28-12 172-12 172 90" fill="none" stroke="#a9bacc" stroke-width="10"/><g fill="#e55459"><rect x="17" y="72" width="25" height="43" rx="10"/><rect x="158" y="72" width="25" height="43" rx="10"/></g>',
+  antenna: '<path d="M100 22V-6" stroke="#b8c2cc" stroke-width="6"/><circle cx="100" cy="-9" r="9" fill="#ff5b50"/>',
+  star: '<path d="M145 8l8 18 20 2-15 13 4 20-17-10-17 10 4-20-15-13 20-2Z" fill="#ffe14a"/>',
+  horns: '<path d="M55 42Q30 15 45-10Q52 18 80 26ZM145 42q25-27 10-52-7 28-35 36Z" fill="#e53935"/>',
+  halo: '<ellipse cx="100" cy="4" rx="42" ry="11" fill="none" stroke="#ffe27a" stroke-width="7"/>',
+  cat: '<path d="M42 55L45-5l43 30ZM158 55l-3-60-43 30Z" fill="#a2afbf"/><path d="M52 35V13l20 14ZM148 35V13l-20 14Z" fill="#ff97bf"/>',
+  cowboy: '<path d="M68 33L72-10q28 14 56 0l4 43Z" fill="#ad7950"/><ellipse cx="100" cy="34" rx="78" ry="11" fill="#815032"/>',
+  flowers: [[45,50],[62,32],[87,23],[113,23],[138,32],[155,50]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="12" fill="${i % 2 ? "#ff7eb6" : "#c792ff"}"/><circle cx="${x}" cy="${y}" r="4" fill="#ffe14a"/>`).join(""),
+  glasses: '<g fill="#050505" stroke="#ffd740" stroke-width="4"><rect x="48" y="77" width="47" height="24" rx="9"/><rect x="105" y="77" width="47" height="24" rx="9"/><path d="M95 85h10"/></g>'
+};
+
+const astronaut = (color, accessory) => `<svg viewBox="0 -16 60 106" aria-hidden="true"><g fill="${/^#[0-9a-f]{6}$/i.test(color) ? color : "#f4f6fa"}" stroke="#26384c" stroke-width="2"><rect x="17" y="40" width="26" height="30" rx="9"/><rect x="18" y="66" width="10" height="20" rx="4"/><rect x="32" y="66" width="10" height="20" rx="4"/><rect x="6" y="42" width="10" height="24" rx="5"/><rect x="44" y="42" width="10" height="24" rx="5"/><circle cx="30" cy="24" r="21"/></g><ellipse cx="30" cy="25" rx="15" ry="12" fill="#07101d"/><path d="M20 21q4-7 13-6" stroke="#8fe6ff" stroke-width="3" fill="none"/><g transform="translate(-0.9 -3.8) scale(0.309)">${ACC[accessory] || ""}</g></svg>`;
 
 // Minutes:seconds.hundredths
 const clock = ms => `${String(Math.floor(ms / 60000)).padStart(2, "0")}:${((ms % 60000) / 1000).toFixed(2).padStart(5, "0")}`;
@@ -63,7 +77,8 @@ function ranking() {
     const tasks = Object.values(team.tasks || {});
     if (!tasks.length || !tasks.every(t => t.status === "completed")) return [];
     return [{ id, name: team.name || "Team", time: Math.max(0, Math.max(0, ...tasks.map(t => t.completedAt || 0)) - mission.startedAt),
-      colors: Object.keys(team.members || {}).map(uid => players[uid]?.suitColor || "#f4f6fa") }];
+      colors: Object.keys(team.members || {}).map(uid => players[uid]?.suitColor || "#f4f6fa"),
+      gear: Object.keys(team.members || {}).map(uid => players[uid]?.accessory || "none") }];
   }).sort((a, b) => (a.time || Infinity) - (b.time || Infinity));
 }
 
@@ -105,7 +120,7 @@ function render() {
     if (!entry) continue;
     const column = add(stands, "div", "place p" + place);
     const crew = add(column, "div", "crew");
-    crew.innerHTML = Object.values(entry.colors || {}).map(astronaut).join("");
+    crew.innerHTML = Object.values(entry.colors || {}).map((color, i) => astronaut(color, entry.gear?.[i])).join("");
     const card = add(column, "div", "name", entry.name);
     add(card, "div", "", entry.time ? clock(entry.time) : "Fertig");
     add(column, "div", "block", String(place));
